@@ -39,10 +39,10 @@ export const sitemapEntries = [
 
 // Editorial dates, not build timestamps. Only bump a URL after a meaningful change.
 export const pageLastModified: Readonly<Record<string, string>> = {
-  "/tools/pixelate-image": "2026-11-18T00:00:00.000Z",
+  "/tools/pixelate-image": "2026-12-27T00:00:00.000Z",
   "/tools/print-image-multiple-pages": "2026-11-18T00:00:00.000Z",
   "/tools/crop-image": "2026-11-18T00:00:00.000Z",
-  "/tools/resize-image": "2026-11-18T00:00:00.000Z",
+  "/tools/resize-image": "2026-12-27T00:00:00.000Z",
   "/tools/sprite-sheet": "2026-11-18T00:00:00.000Z",
   "/guides/sprite-sheet-game-development": "2026-11-17T00:00:00.000Z",
   "/tools/photo-editor": "2026-11-18T00:00:00.000Z",
@@ -53,11 +53,11 @@ export const pageLastModified: Readonly<Record<string, string>> = {
   "/tools/image-to-ico": "2026-11-09T00:00:00.000Z",
   "/": "2026-11-18T00:00:00.000Z",
   "/tools": "2026-11-18T00:00:00.000Z",
-  "/tools/color-palette-from-image": "2026-11-01T00:00:00.000Z",
-  "/tools/image-color-picker": "2026-11-01T00:00:00.000Z",
+  "/tools/color-palette-from-image": "2026-12-27T00:00:00.000Z",
+  "/tools/image-color-picker": "2026-12-27T00:00:00.000Z",
   // Preserve the converter metadata update already present in the working tree.
-  "/tools/image-converter": "2026-11-03T00:00:00.000Z",
-  "/tools/compress-image": "2026-11-03T00:00:00.000Z",
+  "/tools/image-converter": "2026-12-27T00:00:00.000Z",
+  "/tools/compress-image": "2026-12-27T00:00:00.000Z",
   "/guides": "2026-11-17T00:00:00.000Z",
   "/guides/compress-image-to-target-size": "2026-11-03T00:00:00.000Z",
 };

@@ -1,6 +1,6 @@
 {
   "date": "2026-12-27",
-  "status": "local-only; not deployed",
+  "status": "browser acceptance passed; deployment pending",
   "checks": {
     "usageReport": "success, 5 rows",
     "usageUnitTests": 4,
@@ -23,7 +23,44 @@
     }
   ],
   "pending": [
-    "File chooser/browser interaction unavailable; actual export and failed image replacement not verified",
-    "Deployment and corresponding sitemap dates"
-  ]
+    "Deployment and production verification"
+  ],
+  "browserAcceptance": {
+    "browser": "independent in-app browser",
+    "converter": {
+      "file": "five-color-reference.jpg",
+      "dimensions": [
+        600,
+        400
+      ],
+      "resultNotice": true,
+      "downloadStartedNotice": true
+    },
+    "compress": {
+      "file": "five-color-reference-compressed.webp",
+      "dimensions": [
+        600,
+        400
+      ],
+      "resultNotice": true,
+      "downloadStartedNotice": true
+    },
+    "resize": {
+      "file": "five-color-reference-resized.png",
+      "dimensions": [
+        300,
+        200
+      ],
+      "resultNotice": true,
+      "downloadStartedNotice": true
+    },
+    "pixelateReplacement": {
+      "successfulResultBeforeReplacement": true,
+      "downloadEnabledBeforeReplacement": true,
+      "badFileError": "The source image could not be decoded.",
+      "downloadButtonsAfterFailure": 0,
+      "appliedStatusesAfterFailure": 0
+    },
+    "downloadsDecodedBy": "macOS sips"
+  }
 }

@@ -42,8 +42,9 @@ describe("sitemap", () => {
 
   it("uses stable per-page dates and leaves untouched pages unchanged", () => {
     const dates = Object.fromEntries(sitemap().map((entry) => [new URL(entry.url).pathname, entry.lastModified]));
-    expect(dates["/tools/color-palette-from-image"]).toEqual(new Date("2026-11-01T00:00:00.000Z"));
-    expect(dates["/tools/image-color-picker"]).toEqual(new Date("2026-11-01T00:00:00.000Z"));
+    for (const slug of ["image-color-picker", "color-palette-from-image", "image-converter", "compress-image", "resize-image", "pixelate-image"]) {
+      expect(dates[`/tools/${slug}`]).toEqual(new Date("2026-12-27T00:00:00.000Z"));
+    }
     expect(dates["/tools/image-to-ico"]).toEqual(new Date("2026-11-09T00:00:00.000Z"));
     expect(dates["/tools/tga-viewer"]).toEqual(new Date("2026-11-09T00:00:00.000Z"));
     expect(dates["/guides/compress-image-to-target-size"]).toEqual(new Date("2026-11-03T00:00:00.000Z"));
