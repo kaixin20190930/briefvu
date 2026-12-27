@@ -1,12 +1,13 @@
 {
   "date": "2026-12-27",
-  "status": "browser acceptance passed; deployment pending",
+  "status": "released and production verified",
   "checks": {
     "usageReport": "success, 5 rows",
     "usageUnitTests": 4,
     "changedFileEslint": "passed",
     "typescript": "passed",
-    "productionBuild": "passed"
+    "productionBuild": "passed",
+    "sitemapTests": 2
   },
   "pickerLayouts": [
     {
@@ -22,9 +23,7 @@
       "chooseImageBottom": 814.86
     }
   ],
-  "pending": [
-    "Deployment and production verification"
-  ],
+  "pending": [],
   "browserAcceptance": {
     "browser": "independent in-app browser",
     "converter": {
@@ -62,5 +61,10 @@
       "appliedStatusesAfterFailure": 0
     },
     "downloadsDecodedBy": "macOS sips"
+  },
+  "deployment": {
+    "productCommit": "11f4e97",
+    "cloudflareVersion": "ca9f87d3-25dc-4ee5-a0c6-616101d6b0de",
+    "productionAudit": "production-release.json"
   }
 }

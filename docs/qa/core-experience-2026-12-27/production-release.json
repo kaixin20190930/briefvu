@@ -1,0 +1,74 @@
+{
+  "version": "ca9f87d3-25dc-4ee5-a0c6-616101d6b0de",
+  "productCommit": "11f4e97",
+  "pages": [
+    {
+      "path": "/tools/image-color-picker",
+      "status": 200,
+      "canonical": [
+        "https://briefvu.com/tools/image-color-picker"
+      ],
+      "h1Count": 1,
+      "compactClass": true
+    },
+    {
+      "path": "/tools/color-palette-from-image",
+      "status": 200,
+      "canonical": [
+        "https://briefvu.com/tools/color-palette-from-image"
+      ],
+      "h1Count": 1,
+      "compactClass": true
+    },
+    {
+      "path": "/tools/image-converter",
+      "status": 200,
+      "canonical": [
+        "https://briefvu.com/tools/image-converter"
+      ],
+      "h1Count": 1,
+      "compactClass": true
+    },
+    {
+      "path": "/tools/compress-image",
+      "status": 200,
+      "canonical": [
+        "https://briefvu.com/tools/compress-image"
+      ],
+      "h1Count": 1,
+      "compactClass": true
+    },
+    {
+      "path": "/tools/resize-image",
+      "status": 200,
+      "canonical": [
+        "https://briefvu.com/tools/resize-image"
+      ],
+      "h1Count": 1,
+      "compactClass": true
+    },
+    {
+      "path": "/tools/pixelate-image",
+      "status": 200,
+      "canonical": [
+        "https://briefvu.com/tools/pixelate-image"
+      ],
+      "h1Count": 1,
+      "compactClass": false
+    }
+  ],
+  "sitemap": {
+    "status": 200,
+    "uniqueUrls": 30,
+    "updatedPaths": [
+      "/tools/image-color-picker",
+      "/tools/color-palette-from-image",
+      "/tools/image-converter",
+      "/tools/compress-image",
+      "/tools/resize-image",
+      "/tools/pixelate-image"
+    ],
+    "date": "2026-12-27T00:00:00.000Z",
+    "untouchedDatesVerified": 24
+  }
+}
