@@ -25,7 +25,7 @@ const faqs = [
 ];
 
 export default function ColorPalettePage() {
-  return <main>
+  return <main className="core-image-page">
     <JsonLd data={[
       { "@context": "https://schema.org", "@type": "WebApplication", name: "BriefVu Color Palette From Image", url: absoluteUrl("/tools/color-palette-from-image"), applicationCategory: "DesignApplication", operatingSystem: "Any", browserRequirements: "JavaScript and Canvas enabled", offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, featureList: ["Local color palette extraction", "Average and dominant colors", "HEX, RGB and HSL", "CSS and JSON export"] },
       { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [

@@ -461,3 +461,26 @@ footer { width: min(1180px, calc(100% - 40px)); min-height: 120px; margin: auto;
 .workflow-note { padding: 12px 15px; border-left: 3px solid var(--blue); background: #f4f8fb; font-size: 12px; line-height: 1.7; }
 .text-tool-actions > label { display: flex; gap: 8px; align-items: center; font-size: 12px; }
 .text-tool-actions select { padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: white; }
+
+/* Focused image workflows: keep the file action close to the page title. */
+.core-image-page .tool-hero { padding: 24px 24px 22px; }
+.core-image-page .tool-hero h1 { margin: 14px 0; font-size: clamp(32px, 4vw, 48px); letter-spacing: -1.6px; }
+.core-image-page .tool-hero > p { font-size: 16px; line-height: 1.5; }
+.core-image-page .hero-down { display: none; }
+.core-image-page .color-picker-shell,
+.core-image-page .metadata-shell { padding: 24px; }
+.core-image-page .generator-heading { gap: 16px; padding-bottom: 16px; }
+.core-image-page .generator-heading h2 { font-size: 24px; }
+.core-image-page .color-picker-heading { margin-bottom: 16px; }
+.core-image-page .image-dropzone,
+.core-image-page .metadata-dropzone { min-height: 190px; padding: 20px; }
+.core-image-page .metadata-dropzone { margin-top: 16px; }
+@media (max-width: 640px) {
+  .core-image-page .tool-hero { padding: 18px 16px; }
+  .core-image-page .color-picker-shell,
+  .core-image-page .metadata-shell { padding: 18px; }
+}
+.core-image-page .image-dropzone .upload-icon { display: none; }
+.core-image-page .image-dropzone h3 { margin: 10px 0 0; font-size: 20px; }
+.core-image-page .image-dropzone p { margin: 8px 0; }
+.core-image-page .image-dropzone .button-primary { order: -1; }

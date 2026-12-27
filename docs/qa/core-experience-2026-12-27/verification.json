@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-27",
+  "status": "local-only; not deployed",
+  "checks": {
+    "usageReport": "success, 5 rows",
+    "usageUnitTests": 4,
+    "changedFileEslint": "passed",
+    "typescript": "passed",
+    "productionBuild": "passed"
+  },
+  "pickerLayouts": [
+    {
+      "width": 1280,
+      "height": 720,
+      "scrollWidth": 1280,
+      "chooseImageBottom": 686.54
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "chooseImageBottom": 814.86
+    }
+  ],
+  "pending": [
+    "File chooser/browser interaction unavailable; actual export and failed image replacement not verified",
+    "Deployment and corresponding sitemap dates"
+  ]
+}

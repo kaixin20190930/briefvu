@@ -15,6 +15,8 @@ export function ImageConverter() {
   const revision = useRef(0);
   const [preset, setPreset] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [notice, setNotice] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
   const previewRef = useRef<HTMLCanvasElement>(null);
   const [image, setImage] = useState<LoadedImage | null>(null);
@@ -42,7 +44,7 @@ export function ImageConverter() {
   async function load(file?: File) {
     if (!file) return;
     const request = ++revision.current;
-    setImage(null); setBusy(false);
+    setImage(null); setBusy(false); setLoading(false); setNotice("");
     setError(null);
     setResult(null);
     if (inputRef.current) inputRef.current.value = "";
@@ -50,6 +52,7 @@ export function ImageConverter() {
     const isTga = /\.tga$/i.test(file.name);
     const supported = /^(image\/(jpeg|png|webp|avif))$/.test(file.type) || /\.(jpe?g|png|webp|avif|tga)$/i.test(file.name);
     if (!supported) return setError("Choose a JPG, PNG, WebP, AVIF, or supported TGA image. HEIC is not supported in this release.");
+    setLoading(true);
     try {
       let bitmap: ImageBitmap;
       if (isTga) {
@@ -72,6 +75,7 @@ export function ImageConverter() {
       if (request !== revision.current) return;
       setError(cause instanceof Error ? cause.message : "This browser could not decode the image. AVIF support varies by browser; HEIC is not supported yet.");
     } finally {
+      if (request === revision.current) setLoading(false);
       if (inputRef.current) inputRef.current.value = "";
     }
   }
@@ -107,12 +111,13 @@ export function ImageConverter() {
     link.href = url;
     link.download = result.name;
     link.click();
+    setNotice("Download started. Check your browser downloads for the converted copy.");
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     trackToolEvent("image-converter", "export_completed");
   }
 
   function reset() {
-    revision.current++; setBusy(false);
+    revision.current++; setBusy(false); setLoading(false); setNotice("");
     setImage(null);
     setResult(null);
     setError(null);
@@ -124,7 +129,7 @@ export function ImageConverter() {
     void load(event.dataTransfer.files[0]);
   }
 
-  function invalidate() { revision.current++; setBusy(false); setResult(null); }
+  function invalidate() { revision.current++; setBusy(false); setLoading(false); setNotice(""); setResult(null); }
 
   function webPreset() {
     invalidate(); setError(null); setPreset(true); setOutputType("image/webp"); setQuality(80);
@@ -134,7 +139,7 @@ export function ImageConverter() {
     <div className="generator-heading"><div><span className="section-label">Private format converter</span><h2 id="converter-title">Convert an image in your browser</h2><p>JPG, PNG, WebP, AVIF, or supported TGA input · JPG, PNG, or WebP output</p></div><span className="local-badge">No upload</span></div>
     <div className="icon-actions"><button className="button-secondary" type="button" onClick={webPreset}>Use WebP web preset</button><span role="status">{preset ? "WebP · 80% quality · original dimensions. Choose an image, then convert." : "A starting point for website images; compare the result before publishing."}</span></div>
     <input id="image-converter-input" ref={inputRef} className="sr-only" type="file" accept="image/jpeg,image/png,image/webp,image/avif,.avif,.tga,application/x-tga,image/x-tga" onChange={(event) => void load(event.target.files?.[0])}/>
-    {!image ? <label htmlFor="image-converter-input" className={`metadata-dropzone${drag ? " drag-active" : ""}`} onDragOver={(event) => { event.preventDefault(); setDrag(true); }} onDragLeave={() => setDrag(false)} onDrop={drop}><Upload size={31}/><strong>Drop an image here or click to browse</strong><span>JPG, PNG, WebP, AVIF, TGA · up to 30 MB</span></label> : <>
+    {!image ? <label htmlFor="image-converter-input" className={`metadata-dropzone${drag ? " drag-active" : ""}`} onDragOver={(event) => { event.preventDefault(); setDrag(true); }} onDragLeave={() => setDrag(false)} onDrop={drop}><Upload size={31}/><strong>{loading ? "Opening image…" : "Drop an image here or click to browse"}</strong><span>JPG, PNG, WebP, AVIF, TGA · up to 30 MB</span></label> : <>
       <div className="converter-workspace">
         <div className="converter-preview"><canvas ref={previewRef}/><p><ImageIcon size={16}/>{image.file.name} · {image.width} × {image.height}px · {(image.file.size / 1024).toFixed(1)} KB</p></div>
         <div className="converter-controls">
@@ -146,8 +151,9 @@ export function ImageConverter() {
           <button className="button-secondary" type="button" onClick={reset}><RefreshCw size={16}/>Choose another</button>
         </div>
       </div>
-      {result && <div className="metadata-result"><div><strong>{result.name}</strong><span>{(image.file.size / 1024).toFixed(1)} KB → {(result.blob.size / 1024).toFixed(1)} KB</span><span>{image.width} × {image.height}px</span></div><button className="button-primary" type="button" onClick={download}><Download size={18}/>Download converted image</button></div>}
+      {result && <div className="metadata-result"><div><strong>{result.name}</strong><span>Result ready · {result.blob.type.replace("image/", "").toUpperCase()} · original dimensions</span><span>{(image.file.size / 1024).toFixed(1)} KB → {(result.blob.size / 1024).toFixed(1)} KB</span><span>{image.width} × {image.height}px</span></div><button className="button-primary" type="button" onClick={download}><Download size={18}/>Download converted image</button></div>}
     </>}
+    <p role="status" aria-live="polite">{notice}</p>
     {error && <p className="tool-error" role="alert">{error}</p>}
     <p className="converter-heic-note"><strong>HEIC is not supported yet.</strong> BriefVu will only list HEIC after decoding and output have been verified across supported browsers.</p>
   </section>;

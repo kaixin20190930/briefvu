@@ -75,7 +75,7 @@ export default function ImageColorPickerPage() {
   ];
 
   return (
-    <main>
+    <main className="core-image-page">
       <JsonLd data={structuredData} />
       <ImageToolBreadcrumbs current="Color Picker from Image" />
       <section className="tool-hero color-tool-hero">

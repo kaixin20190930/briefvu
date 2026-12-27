@@ -18,6 +18,8 @@ describe("usage report", () => {
   });
   it("does not confuse unexpected or invalid responses with no usage", () => {
     expect(() => parseUsageResponse({success:false})).toThrow();expect(() => parseUsageResponse([])).toThrow();expect(() => parseUsageResponse({data:[{tool:"x",event:"y",events:"NaN"}]})).toThrow();
+    expect(usageHttpError(401, "expired")).toContain("token has expired");
+    expect(usageHttpError(401)).toContain("authentication failed");
     expect(usageHttpError(403)).toContain("Account Analytics");expect(usageHttpError(500)).not.toContain("zero usage");
   });
 });

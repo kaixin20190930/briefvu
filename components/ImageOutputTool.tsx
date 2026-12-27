@@ -44,6 +44,7 @@ export function ImageOutputTool({ mode }: { mode: Mode }) {
   const [error, setError] = useState<string | null>(null);
   const [drag, setDrag] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState("");
 
   useEffect(() => () => image?.bitmap.close(), [image]);
   useEffect(() => () => { revision.current++; }, []);
@@ -70,7 +71,7 @@ export function ImageOutputTool({ mode }: { mode: Mode }) {
     const next = selected ? Array.from(selected) : [];
     if (!next.length) return;
     const request = ++revision.current;
-    setBusy(true); setError(null); setResults([]);
+    setBusy(true); setError(null); setNotice(""); setResults([]); setImage(null); setFiles([]);
     try {
       if (mode === "resize" && next.length > 1) next.splice(1);
       if (next.length > MAX_BATCH_FILES) throw new Error(`Choose no more than ${MAX_BATCH_FILES} images at a time.`);
@@ -93,7 +94,7 @@ export function ImageOutputTool({ mode }: { mode: Mode }) {
     }
   }
 
-  function invalidate() { revision.current++; setBusy(false); setResults([]); setError(null); }
+  function invalidate() { setNotice(""); revision.current++; setBusy(false); setResults([]); setError(null); }
   function updateWidth(next: number) { if (!image) return; const safe = Math.max(1, Math.min(12000, Math.round(next || 1))); setWidth(safe); if (locked) setHeight(Math.max(1, Math.round(safe * image.height / image.width))); invalidate(); }
   function updateHeight(next: number) { if (!image) return; const safe = Math.max(1, Math.min(12000, Math.round(next || 1))); setHeight(safe); if (locked) setWidth(Math.max(1, Math.round(safe * image.width / image.height))); invalidate(); }
   function applyScale(scale: number) { if (!image) return; setWidth(Math.max(1, Math.round(image.width * scale))); setHeight(Math.max(1, Math.round(image.height * scale))); invalidate(); }
@@ -124,7 +125,7 @@ export function ImageOutputTool({ mode }: { mode: Mode }) {
   async function process() {
     if (!image || busy) return;
     const request = ++revision.current;
-    setBusy(true); setError(null); setResults([]);
+    setBusy(true); setError(null); setNotice(""); setResults([]);
     const output: OutputResult[] = [];
     try {
       for (let index = 0; index < files.length; index++) {
@@ -147,7 +148,7 @@ export function ImageOutputTool({ mode }: { mode: Mode }) {
   }
 
   function download(result: OutputResult) {
-    const url = URL.createObjectURL(result.blob); const link = document.createElement("a"); link.href = url; link.download = result.name; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+    const url = URL.createObjectURL(result.blob); const link = document.createElement("a"); link.href = url; link.download = result.name; link.click(); setNotice("Download started. Check your browser downloads for the exported copy."); setTimeout(() => URL.revokeObjectURL(url), 1000);
     trackToolEvent(mode === "resize" ? "resize-image" : "compress-image", "export_completed");
   }
 
@@ -156,14 +157,14 @@ export function ImageOutputTool({ mode }: { mode: Mode }) {
     setBusy(true); setError(null);
     try {
       const packed = iconZip(await Promise.all(results.map(async result => ({ name: result.name, bytes: new Uint8Array(await result.blob.arrayBuffer()) }))));
-      const url = URL.createObjectURL(new Blob([packed], { type: "application/zip" })); const link = document.createElement("a"); link.href = url; link.download = "briefvu-compressed-images.zip"; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+      const url = URL.createObjectURL(new Blob([packed], { type: "application/zip" })); const link = document.createElement("a"); link.href = url; link.download = "briefvu-compressed-images.zip"; link.click(); setNotice("Download started. Check your browser downloads for the exported copy."); setTimeout(() => URL.revokeObjectURL(url), 1000);
       trackToolEvent("compress-image", "export_completed");
     } catch { setError("The browser could not create the ZIP. Download the completed images individually."); }
     finally { setBusy(false); }
   }
 
   function drop(event: DragEvent<HTMLLabelElement>) { event.preventDefault(); setDrag(false); void load(event.dataTransfer.files); }
-  function reset() { revision.current++; setImage(null); setFiles([]); setResults([]); setBusy(false); setError(null); }
+  function reset() { setNotice(""); revision.current++; setImage(null); setFiles([]); setResults([]); setBusy(false); setError(null); }
 
   return <section className="metadata-shell converter-shell" aria-labelledby={`${mode}-tool-title`}>
     <div className="generator-heading"><div><span className="section-label">Private image output</span><h2 id={`${mode}-tool-title`}>{mode === "resize" ? "Resize an image by pixels or percentage" : "Compress images by quality or target size"}</h2><p>JPG, PNG, or WebP · up to 30 MB each{mode === "compress" ? " · up to 10 files" : ""}</p></div><span className="local-badge">No upload</span></div>
@@ -179,8 +180,9 @@ export function ImageOutputTool({ mode }: { mode: Mode }) {
         {mode === "compress" && <p>{targetMode ? outputType === "image/png" ? "PNG target mode is unavailable because browser PNG export has no quality control. Choose JPG or WebP." : `BriefVu tries up to 8 actual encodes and keeps the highest tested quality at or below ${targetKb} KB. Dimensions stay unchanged.` : "JPG and WebP use the selected quality. PNG is lossless and may not reduce file size."}</p>}
         <button className="button-primary" type="button" disabled={busy} onClick={process}>{busy ? "Processing…" : mode === "resize" ? "Create resized image" : files.length > 1 ? `Compress ${files.length} images` : "Compress image"}</button><button className="button-secondary" type="button" onClick={reset}>{busy ? "Cancel and choose another" : "Choose another"}</button>
       </div></div>
-      {results.length > 0 && <div className="batch-results">{results.map(result => <div className="metadata-result" key={result.name}><div><strong>{result.name}</strong><span>{(result.originalSize / 1000).toFixed(1)} KB → {(result.blob.size / 1000).toFixed(1)} KB</span><span>{result.width} × {result.height}px{result.quality !== null ? ` · ${Math.round(result.quality * 100)}% quality` : ""}</span>{result.reached === false && <span className="tool-error">Target not reached. This was the smallest tested result without resizing.</span>}{result.reached === true && <span>Target reached</span>}</div><button className="button-primary" type="button" onClick={() => download(result)}><Download size={18}/>Download</button></div>)}{results.length > 1 && <button className="button-primary" disabled={busy} type="button" onClick={() => void downloadZip()}><Download size={18}/>Download ZIP</button>}</div>}
+      {results.length > 0 && <div className="batch-results"><p role="status">{results.length} {results.length === 1 ? "result is" : "results are"} ready. Review size and target status before downloading. Your original files are unchanged.</p>{results.map(result => <div className="metadata-result" key={result.name}><div><strong>{result.name}</strong><span>{(result.originalSize / 1000).toFixed(1)} KB → {(result.blob.size / 1000).toFixed(1)} KB</span><span>{result.width} × {result.height}px{result.quality !== null ? ` · ${Math.round(result.quality * 100)}% quality` : ""}</span>{result.reached === false && <span className="tool-error">Target not reached. This was the smallest tested result without resizing.</span>}{result.reached === true && <span>Target reached</span>}</div><button className="button-primary" type="button" onClick={() => download(result)}><Download size={18}/>Download</button></div>)}{results.length > 1 && <button className="button-primary" disabled={busy} type="button" onClick={() => void downloadZip()}><Download size={18}/>Download ZIP</button>}</div>}
     </>}
+    <p role="status" aria-live="polite">{notice}</p>
     {error && <p className="tool-error" role="alert">{error}</p>}
   </section>;
 }

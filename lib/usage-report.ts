@@ -28,7 +28,9 @@ export function parseUsageResponse(value: unknown): UsageRow[] {
     return { tool: r.tool, event: r.event, events: Number(r.events) };
   });
 }
-export function usageHttpError(status: number) {
-  if (status === 401 || status === 403) return `Analytics Engine query denied (HTTP ${status}). The token must have Account → Account Analytics → Read on this account. An active token or Worker deployment permission alone is insufficient. Configure BRIEFVU_ANALYTICS_API_TOKEN; no zero-usage report was generated.`;
+export function usageHttpError(status: number, tokenStatus?: string) {
+  if (status === 401 && tokenStatus === "expired") return "Analytics Engine query denied (HTTP 401): the configured token has expired. Replace BRIEFVU_ANALYTICS_API_TOKEN with a current Account Analytics Read token for this account; no zero-usage report was generated.";
+  if (status === 401) return "Analytics Engine query denied (HTTP 401): authentication failed. Verify whether the configured token has expired, been revoked, or is invalid; no zero-usage report was generated.";
+  if (status === 403) return `Analytics Engine query denied (HTTP ${status}). The token must have Account → Account Analytics → Read on this account. An active token or Worker deployment permission alone is insufficient. Configure BRIEFVU_ANALYTICS_API_TOKEN; no zero-usage report was generated.`;
   return `Analytics Engine query failed (HTTP ${status}); no usage report was generated.`;
 }

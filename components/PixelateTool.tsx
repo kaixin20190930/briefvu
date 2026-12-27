@@ -28,7 +28,7 @@ export function PixelateTool() {
   }, [image, result, region, grid, pixelWidth, effect]);
   function invalidate() { setResult(null); setError(""); }
   async function load(file?: File) {
-    if (!file || busy) return; const request = ++revision.current; setBusy(true); setError("");
+    if (!file || busy) return; const request = ++revision.current; setBusy(true); setError(""); setImage(null); setResult(null); setRegion(null);
     try {
       if (file.size > 30 * 1024 * 1024 || !/^image\/(png|jpeg|webp)$/.test(file.type)) throw new Error("Choose a JPG, PNG, or WebP file under 30 MB.");
       const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });

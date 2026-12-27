@@ -18,7 +18,18 @@ async function main() {
   const response = await fetch(`https://api.cloudflare.com/client/v4/accounts/${credentials.accountId}/analytics_engine/sql`, {
     method: "POST", headers: { Authorization: `Bearer ${credentials.token}`, "Content-Type": "text/plain" }, body: usageQuery(window), signal: AbortSignal.timeout(30000),
   });
-  if (!response.ok) throw new Error(usageHttpError(response.status));
+  if (!response.ok) {
+    let tokenStatus: string | undefined;
+    if (response.status === 401) {
+      try {
+        const verification = await fetch("https://api.cloudflare.com/client/v4/user/tokens/verify", {
+          headers: { Authorization: `Bearer ${credentials.token}` }, signal: AbortSignal.timeout(8000),
+        });
+        if (verification.ok) tokenStatus = (await verification.json() as { result?: { status?: string } }).result?.status;
+      } catch { /* Preserve the SQL authentication failure if verification is unavailable. */ }
+    }
+    throw new Error(usageHttpError(response.status, tokenStatus));
+  }
   const rows = parseUsageResponse(await response.json());
   const report = { fetchedAt: new Date().toISOString(), window: { ...window, timezone: "UTC", endExclusive: true }, dataset: "briefvu_tool_events", credentialSource: credentials.tokenSource, unit: "sample-weighted action count; not unique users", qaNote: "Includes QA activity. Events have no session/source identifier, so historical QA cannot be reliably subtracted.", rows };
   const content = JSON.stringify(report, null, 2);

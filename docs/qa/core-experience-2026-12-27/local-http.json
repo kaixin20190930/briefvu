@@ -1,0 +1,56 @@
+[
+  {
+    "path": "/tools/image-color-picker",
+    "status": 200,
+    "canonical": [
+      "https://briefvu.com/tools/image-color-picker"
+    ],
+    "h1Count": 1,
+    "compactClass": true
+  },
+  {
+    "path": "/tools/color-palette-from-image",
+    "status": 200,
+    "canonical": [
+      "https://briefvu.com/tools/color-palette-from-image"
+    ],
+    "h1Count": 1,
+    "compactClass": true
+  },
+  {
+    "path": "/tools/image-converter",
+    "status": 200,
+    "canonical": [
+      "https://briefvu.com/tools/image-converter"
+    ],
+    "h1Count": 1,
+    "compactClass": true
+  },
+  {
+    "path": "/tools/compress-image",
+    "status": 200,
+    "canonical": [
+      "https://briefvu.com/tools/compress-image"
+    ],
+    "h1Count": 1,
+    "compactClass": true
+  },
+  {
+    "path": "/tools/resize-image",
+    "status": 200,
+    "canonical": [
+      "https://briefvu.com/tools/resize-image"
+    ],
+    "h1Count": 1,
+    "compactClass": true
+  },
+  {
+    "path": "/tools/pixelate-image",
+    "status": 200,
+    "canonical": [
+      "https://briefvu.com/tools/pixelate-image"
+    ],
+    "h1Count": 1,
+    "compactClass": false
+  }
+]
