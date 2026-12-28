@@ -1,0 +1,49 @@
+{
+  "transparentPNG": {
+    "size": [
+      5,
+      1
+    ],
+    "pixels": [
+      [
+        255,
+        0,
+        0,
+        255
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        255,
+        0,
+        0,
+        128
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "verifiedWith": "Pillow decoding of actual browser download"
+  },
+  "browserObserved": {
+    "keyboardSelectedRed": true,
+    "tolerance": 0,
+    "grayscaleOptionSelected": true,
+    "grayscaleDownloadNotice": "Download started: PNG, 5 × 1px. Check your browser downloads.",
+    "samplingOriginalWhileViewingGrayscale": "Clicked preview center; HEX became #0000FF at source coordinate 2,0"
+  },
+  "limitations": "Browser file chooser repeatedly lost connection. Grayscale PNG file not available for independent re-read; gray RGBA verified by unit sample. No Safari/iPhone real-device claim."
+}

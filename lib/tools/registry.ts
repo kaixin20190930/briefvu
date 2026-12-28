@@ -16,6 +16,7 @@ export type ToolRegistryEntry = {
 };
 
 export const toolRegistry: readonly ToolRegistryEntry[] = [
+  { slug: "keep-one-color", name: "Keep One Color", shortDescription: "Keep a selected image color, make the rest transparent or gray, and export PNG locally.", href: "/tools/keep-one-color", category: "Images", status: "available", tier: "free" },
   { slug: "pixelate-image", name: "Pixelate Image", shortDescription: "Pixelate or soften an image or selected area with palette and dithering controls.", href: "/tools/pixelate-image", category: "Images", status: "available", tier: "free" },
   { slug: "print-image-multiple-pages", name: "Print Image on Multiple Pages", shortDescription: "Tile an image across A4 or Letter pages and export a printable PDF locally.", href: "/tools/print-image-multiple-pages", category: "Images", status: "available", tier: "free" },
   { slug: "tga-viewer", name: "TGA Viewer", shortDescription: "Open, inspect, and convert supported TGA files without uploading them.", href: "/tools/tga-viewer", category: "Images", status: "available", tier: "free" },

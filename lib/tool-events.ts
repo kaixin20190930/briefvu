@@ -1,4 +1,5 @@
 export const TOOL_IDS = [
+  "keep-one-color",
   "pixelate-image",
   "print-image-multiple-pages",
   "tga-viewer",

@@ -3,6 +3,7 @@ import { absoluteUrl } from "../lib/site";
 import { photocraftRuntimeReady } from "../lib/photocraft";
 
 export const sitemapEntries = [
+  { path: "/tools/keep-one-color" },
   { path: "/", priority: 1, changeFrequency: "weekly" as const },
   { path: "/tools", priority: 0.9, changeFrequency: "weekly" as const },
   { path: "/tools/invisible-text", priority: 1, changeFrequency: "monthly" as const },
@@ -39,6 +40,7 @@ export const sitemapEntries = [
 
 // Editorial dates, not build timestamps. Only bump a URL after a meaningful change.
 export const pageLastModified: Readonly<Record<string, string>> = {
+  "/tools/keep-one-color": "2026-12-28T00:00:00.000Z",
   "/tools/pixelate-image": "2026-12-27T00:00:00.000Z",
   "/tools/print-image-multiple-pages": "2026-11-18T00:00:00.000Z",
   "/tools/crop-image": "2026-11-18T00:00:00.000Z",
@@ -51,10 +53,10 @@ export const pageLastModified: Readonly<Record<string, string>> = {
   "/tools/tga-viewer": "2026-11-09T00:00:00.000Z",
   "/tools/remove-metadata": "2026-11-09T00:00:00.000Z",
   "/tools/image-to-ico": "2026-11-09T00:00:00.000Z",
-  "/": "2026-11-18T00:00:00.000Z",
-  "/tools": "2026-11-18T00:00:00.000Z",
-  "/tools/color-palette-from-image": "2026-12-27T00:00:00.000Z",
-  "/tools/image-color-picker": "2026-12-27T00:00:00.000Z",
+  "/": "2026-12-28T00:00:00.000Z",
+  "/tools": "2026-12-28T00:00:00.000Z",
+  "/tools/color-palette-from-image": "2026-12-28T00:00:00.000Z",
+  "/tools/image-color-picker": "2026-12-28T00:00:00.000Z",
   // Preserve the converter metadata update already present in the working tree.
   "/tools/image-converter": "2026-12-27T00:00:00.000Z",
   "/tools/compress-image": "2026-12-27T00:00:00.000Z",

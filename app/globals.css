@@ -484,3 +484,10 @@ footer { width: min(1180px, calc(100% - 40px)); min-height: 120px; margin: auto;
 .core-image-page .image-dropzone h3 { margin: 10px 0 0; font-size: 20px; }
 .core-image-page .image-dropzone p { margin: 8px 0; }
 .core-image-page .image-dropzone .button-primary { order: -1; }
+.keep-color-canvas { display: block; max-width: 100%; height: auto; cursor: crosshair; touch-action: manipulation; }
+.keep-color-canvas:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.keep-color-swatch { display: inline-block; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 8px; align-self: center; }
+.keep-example-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; }
+.keep-example-grid figure { margin: 0; }
+.keep-example-grid img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
+.keep-example-grid figcaption { margin-top: 10px; color: var(--muted); line-height: 1.5; }

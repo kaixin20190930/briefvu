@@ -4,6 +4,7 @@ import sitemap, { sitemapEntries } from "./sitemap";
 describe("sitemap", () => {
   it("contains only the current product pages", () => {
     expect(sitemapEntries.map((entry) => entry.path)).toEqual([
+      "/tools/keep-one-color",
       "/",
       "/tools",
       "/tools/invisible-text",
@@ -35,15 +36,18 @@ describe("sitemap", () => {
       "/guides/prepare-images-for-web",
       "/guides/compress-image-to-target-size",
     ]);
-    expect(sitemap()).toHaveLength(30);
+    expect(sitemap()).toHaveLength(31);
     expect(sitemap().every((entry) => entry.url.startsWith("https://briefvu.com"))).toBe(true);
     expect(sitemap().every((entry) => !("priority" in entry) && !("changeFrequency" in entry))).toBe(true);
   });
 
   it("uses stable per-page dates and leaves untouched pages unchanged", () => {
     const dates = Object.fromEntries(sitemap().map((entry) => [new URL(entry.url).pathname, entry.lastModified]));
-    for (const slug of ["image-color-picker", "color-palette-from-image", "image-converter", "compress-image", "resize-image", "pixelate-image"]) {
+    for (const slug of ["image-converter", "compress-image", "resize-image", "pixelate-image"]) {
       expect(dates[`/tools/${slug}`]).toEqual(new Date("2026-12-27T00:00:00.000Z"));
+    }
+    for (const path of ["/", "/tools", "/tools/keep-one-color", "/tools/image-color-picker", "/tools/color-palette-from-image"]) {
+      expect(dates[path]).toEqual(new Date("2026-12-28T00:00:00.000Z"));
     }
     expect(dates["/tools/image-to-ico"]).toEqual(new Date("2026-11-09T00:00:00.000Z"));
     expect(dates["/tools/tga-viewer"]).toEqual(new Date("2026-11-09T00:00:00.000Z"));
