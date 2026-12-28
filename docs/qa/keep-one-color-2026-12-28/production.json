@@ -1,0 +1,54 @@
+{
+  "source_commit": "9c098ae",
+  "cloudflare_version": "b558072e-0b76-4562-ae60-5ebe595f5a5f",
+  "checks": {
+    "/tools/keep-one-color": {
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "h1_count": 1,
+      "canonical": true,
+      "noindex": false,
+      "application_schema": true
+    },
+    "/": {
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "links_to_keep_one_color": true
+    },
+    "/tools": {
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "links_to_keep_one_color": true
+    },
+    "/tools/image-color-picker": {
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "links_to_keep_one_color": true
+    },
+    "/tools/color-palette-from-image": {
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "links_to_keep_one_color": true
+    },
+    "/examples/keep-color-shapes.png": {
+      "status": 200,
+      "content_type": "image/png"
+    },
+    "/examples/keep-color-shades.png": {
+      "status": 200,
+      "content_type": "image/png"
+    },
+    "/sitemap.xml": {
+      "status": 200,
+      "content_type": "application/xml",
+      "url_count": 31,
+      "changed_dates": {
+        "/tools/keep-one-color": "2026-12-28T00:00:00.000Z",
+        "/": "2026-12-28T00:00:00.000Z",
+        "/tools": "2026-12-28T00:00:00.000Z",
+        "/tools/image-color-picker": "2026-12-28T00:00:00.000Z",
+        "/tools/color-palette-from-image": "2026-12-28T00:00:00.000Z"
+      }
+    }
+  }
+}

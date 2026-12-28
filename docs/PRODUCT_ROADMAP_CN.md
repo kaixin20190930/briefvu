@@ -8,10 +8,10 @@
 |---|---|---|
 | 0 统计与基线 | 恢复使用报表认证；区分读取失败、无事件和实际导出 | 统计读取已恢复；最新 GSC 采集单列后续任务 |
 | 1 基础体验 | 核心页选图入口提前；换图失败不混淆旧结果；清楚的结果提示 | 代码、布局及代表交互已验收，2026-12-27 已上线；本批仅 Picker、Palette、Converter、Compress/Resize 共用控件及 Pixelate 换图提示；不重做首页 |
-| 2 单一新能力 | Keep One Color：默认其余透明、灰度次选、原尺寸 PNG | 已获本轮授权，MVP 实施中；见 KEEP_ONE_COLOR_IMPLEMENTATION_CN.md |
+| 2 单一新能力 | Keep One Color：默认其余透明、灰度次选、原尺寸 PNG | 2026-12-28 MVP 已上线；产品提交 9c098ae，Cloudflare b558072e；验收范围与剩余边界见 KEEP_ONE_COLOR_IMPLEMENTATION_CN.md |
 | 3 按使用深化 | 优先评估 Resize→Compress 衔接、压缩时明确允许缩小尺寸 | 以真实导出和反馈决定；不建设通用工作台 |
 | 后续候选 | 透明留白裁切、多色保留、区域颜色筛选、HEIC | 需求及兼容性验证后逐项评估 |
 
 暂缓：账户、云端历史、AI 抠图、批量颜色处理、独立付费版。海报页沿用原有待评估状态。本地图片和颜色不进入统计；动作次数不冒充独立用户或已保存文件人数。
 
-当前批次：[统计与基础体验实施清单](CORE_EXPERIENCE_IMPLEMENTATION_CN.md)。
+当前批次：[Keep One Color 实施清单](KEEP_ONE_COLOR_IMPLEMENTATION_CN.md)。上一批：[统计与基础体验实施清单](CORE_EXPERIENCE_IMPLEMENTATION_CN.md)。
