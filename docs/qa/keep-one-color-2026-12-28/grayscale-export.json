@@ -1,0 +1,43 @@
+{
+  "actual_browser_download": "/Users/liukai/Downloads/briefvu-keep-pixels-keep-color-grayscale.png",
+  "dimensions": [
+    5,
+    1
+  ],
+  "rgba": [
+    [
+      255,
+      0,
+      0,
+      255
+    ],
+    [
+      56,
+      56,
+      56,
+      255
+    ],
+    [
+      18,
+      18,
+      18,
+      255
+    ],
+    [
+      255,
+      0,
+      0,
+      128
+    ],
+    [
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "expected_match": true,
+  "mode": "grayscale",
+  "target": "#FF0000",
+  "tolerance": 0
+}
