@@ -1,0 +1,77 @@
+{
+  "requirement": "MAIL-BRF-01",
+  "environment": "production_read_only",
+  "checked_at_utc": "2026-12-29T14:27:54Z",
+  "source": "Cloudflare Email Routing activity-log UI; structured transcription of observed record details",
+  "window": {
+    "ui_selection": "过去 30 天",
+    "ui_timezone": "China Standard Time (GMT+8)",
+    "absolute_query_boundaries_captured": false,
+    "scope_note": "Relative 30-day UI window at review time, not an established provider retention guarantee."
+  },
+  "filters": {
+    "field": "recipient",
+    "operator": "contains",
+    "values_are_full_public_aliases": true,
+    "result_rows_manually_confirmed_exact_alias": true
+  },
+  "privacy": {
+    "alias_role": "privacy",
+    "matching_records_observed": 1,
+    "successful_forwarding_evidence_found": false,
+    "acceptance_closed": false,
+    "current_deliverability": "unverified",
+    "historical_failure_confirmed": true,
+    "events": [
+      {
+        "evidence_code": "route-5a743bd784bbff0acc5f",
+        "occurred_at_ui": "Dec 23, 2026 9:05:51 AM GMT+8",
+        "occurred_at_utc": "2026-12-23T01:05:51Z",
+        "result_ui": "错误",
+        "action": "forward to existing-primary-mailbox",
+        "rejection_reason_ui": "Address does not exist",
+        "spf": "none",
+        "dkim": "none",
+        "dmarc": "none",
+        "arc": "pass",
+        "sender_context": "Existing probe-looking sender; origin/authorization not independently checked. No new probe sent in this task."
+      }
+    ],
+    "limitation": "Historical failure is not proof that the current active route or destination remains invalid. No successful privacy event observed in this query."
+  },
+  "legal": {
+    "alias_role": "legal",
+    "successful_forwarding_evidence_found": true,
+    "acceptance_closed": true,
+    "acceptance_scope": "Historical real Cloudflare forwarding success to existing configured mailbox; trusted routing-log criterion, not an inbox persistence/read receipt or universal delivery guarantee.",
+    "verified_success": {
+      "evidence_code": "route-ccfc3746778bd06bedac",
+      "occurred_at_ui": "Dec 22, 2026 2:59:05 AM GMT+8",
+      "occurred_at_utc": "2026-12-21T18:59:05Z",
+      "result_ui": "已转发",
+      "action": "forward to existing-primary-mailbox",
+      "spf": "pass",
+      "dkim": "none",
+      "dmarc": "pass",
+      "arc": "none"
+    },
+    "same_record_other_lifecycle_events": [
+      {
+        "occurred_at_ui": "Dec 22, 2026 2:59:04 AM GMT+8",
+        "result_ui": "作为垃圾邮件已拒绝",
+        "observed_event_rows": 2
+      }
+    ],
+    "duplicate_handling": "Same message ID had multiple lifecycle/result rows; success is recorded once. Rejected rows are not counted as successful deliveries. No attempt to reconstruct missing SMTP acceptance response.",
+    "other_list_observations": "Another distinct message ID also displayed forwarded and spam-rejected rows; details not expanded because one independently inspected success satisfies this acceptance item."
+  },
+  "ui_loading_note": "Unfiltered 24-hour/30-day views initially showed no activity. Recipient-filtered loaded views returned records, so the initial empty view is not treated as a complete domain history or zero deliveries.",
+  "private_destination_and_sender_and_subject_and_raw_message_ids_omitted": true,
+  "product_code_changed": false,
+  "dns_or_routing_changed": false,
+  "email_sent": false,
+  "notifications_or_schedulers_created": false,
+  "pending_items": [
+    "privacy successful historical forwarding/receipt evidence; remains within MAIL-BRF-01"
+  ]
+}
