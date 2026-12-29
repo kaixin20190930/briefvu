@@ -1,0 +1,102 @@
+{
+  "requirement": "MAIL-BRF-01",
+  "priority": "P2",
+  "product": "BriefVu",
+  "environment": "production_read_only",
+  "checked_on": "2026-12-29",
+  "checked_at_utc": "2026-12-29T08:08:27Z",
+  "source_commit_before_documentation": "aef8ab2",
+  "status": "routing_configuration_verified__exact_alias_delivery_unverified",
+  "current_entrypoints": [
+    {
+      "page": "https://briefvu.com/privacy",
+      "http_status": 200,
+      "alias_role": "privacy",
+      "public_mailto_matches_source": true
+    },
+    {
+      "page": "https://briefvu.com/terms",
+      "http_status": 200,
+      "alias_role": "legal",
+      "public_mailto_matches_source": true
+    }
+  ],
+  "routing_configuration": {
+    "provider": "Cloudflare Email Routing",
+    "service_enabled": true,
+    "dns_ui_state": "locked",
+    "exact_rules": [
+      {
+        "alias_role": "hello",
+        "enabled": true,
+        "destination_code": "existing-primary-mailbox"
+      },
+      {
+        "alias_role": "privacy",
+        "enabled": true,
+        "destination_code": "existing-primary-mailbox"
+      },
+      {
+        "alias_role": "legal",
+        "enabled": true,
+        "destination_code": "existing-primary-mailbox"
+      }
+    ],
+    "all_three_share_existing_destination": true,
+    "catch_all_enabled": false,
+    "destination_email_redacted": true
+  },
+  "retained_mail_search": {
+    "accounts_covered": [
+      "existing-primary-mailbox",
+      "existing-business-mailbox"
+    ],
+    "scope": "All currently searchable retained Gmail mail, including spam/trash, excluding SENT; no historical coverage start can be established.",
+    "exact_alias_matches": {
+      "privacy": {
+        "primary": 0,
+        "business": 0,
+        "interpretation": "no matching retained message, not zero delivery or proven failure"
+      },
+      "legal": {
+        "primary": 0,
+        "business": 0,
+        "interpretation": "no matching retained message, not zero delivery or proven failure"
+      }
+    },
+    "hello": {
+      "primary_matches": 7,
+      "observed_message_dates_utc": [
+        "2026-12-07",
+        "2026-12-28"
+      ],
+      "latest_delivery_evidence_code": "receipt-3fabaa815091d926ef9b",
+      "latest_message_date_utc": "2026-12-28T09:01:19Z",
+      "metadata_checked": [
+        "To matches public hello alias",
+        "Delivered-To header present",
+        "3 Received headers",
+        "Cloudflare routing hop present"
+      ],
+      "private_destination_and_raw_message_id_omitted": true
+    }
+  },
+  "reused": [
+    "Existing privacy/terms mailto UI",
+    "Existing active exact routing rules",
+    "Existing controlled mailbox with retained hello delivery evidence"
+  ],
+  "missing_evidence": [
+    "Historical real receipt or trusted routing delivery result for privacy alias",
+    "Historical real receipt or trusted routing delivery result for legal alias"
+  ],
+  "simulation": "none; live read-only observations only, no test messages",
+  "production_writes": false,
+  "dns_or_routing_changes": false,
+  "email_sent": false,
+  "new_iteration_or_scheduler": false,
+  "new_intake_storage_or_ops_consumer": false,
+  "reply_capability": "unverified; no reply test",
+  "reply_sla_added": false,
+  "retention_policy_changed": false
+}
