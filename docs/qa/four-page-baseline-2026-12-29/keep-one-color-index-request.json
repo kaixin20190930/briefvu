@@ -1,0 +1,21 @@
+{
+  "property": "sc-domain:briefvu.com",
+  "url": "https://briefvu.com/tools/keep-one-color",
+  "submitted_on": "2026-12-29",
+  "confirmation_recorded_at_utc": "2026-12-29T07:35:34Z",
+  "source": "Authenticated GSC URL Inspection UI; structured transcription of observed confirmation",
+  "inspection_url": "https://search.google.com/search-console/inspect?resource_id=sc-domain%3Abriefvu.com&id=YP_WwmL5jSlIn3Ld467Q3A",
+  "before_request": {
+    "indexed": false,
+    "reason_ui": "Google 无法识别此网址",
+    "last_crawl_ui": "不适用"
+  },
+  "action": "Clicked 请求编入索引 once; GSC automatically tested live URL indexability",
+  "confirmation_heading": "已请求编入索引",
+  "confirmation_message": "已将网址添加到优先抓取队列中。 多次提交同一网页并不能改变该网页的队列顺序或优先级。",
+  "request_accepted": true,
+  "indexing_confirmed": false,
+  "other_pages_requested": [],
+  "product_code_changed": false,
+  "sitemap_changed": false
+}
