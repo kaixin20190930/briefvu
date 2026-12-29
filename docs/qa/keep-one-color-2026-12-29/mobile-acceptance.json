@@ -1,0 +1,35 @@
+{
+  "checked_at_utc": "2026-12-29",
+  "url": "https://briefvu.com/tools/keep-one-color",
+  "browser_viewport": [
+    390,
+    844
+  ],
+  "real_iphone_or_safari": false,
+  "manual_file_selection_and_save": true,
+  "source": "public/examples/keep-color-shapes.png",
+  "target_hex": "#FF0000",
+  "tolerance": 0,
+  "mode": "grayscale",
+  "original_comparison_toggled": true,
+  "blue_pick": "#0000FF at 74,173",
+  "red_pick": "#FF0000 at 74,63",
+  "download_file": "keep-color-shapes-keep-color-grayscale.png",
+  "download_sha256": "d335ef31365c60806707e4c94ca3a94bb713b4575ff71e154049f4105dc5e3dd",
+  "dimensions": [
+    480,
+    240
+  ],
+  "rgba_pixels_checked": 115200,
+  "pixel_mismatches": 0,
+  "failed_replacement": {
+    "fixture": "/tmp/briefvu-broken.png",
+    "message": "This image is incomplete or damaged. Choose a valid static PNG, JPG, or WebP.",
+    "old_preview_present": false,
+    "color_settings_present": false,
+    "download_button_present": false,
+    "old_download_notice_present": false,
+    "choose_image_available": true
+  },
+  "viewport_reset": true
+}
