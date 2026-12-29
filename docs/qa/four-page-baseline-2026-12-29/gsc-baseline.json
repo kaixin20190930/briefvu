@@ -1,0 +1,212 @@
+{
+  "checked_on": "2026-12-29",
+  "source": "Authenticated GSC UI via existing Chrome account; manual structured transcription of observed index detail and performance report",
+  "property": "sc-domain:briefvu.com",
+  "read_only": true,
+  "index": {
+    "keep-one-color": {
+      "indexed": false,
+      "verdict": "Google 无法识别此网址",
+      "last_crawl_ui": null,
+      "crawl_agent": null,
+      "user_canonical": null,
+      "google_canonical": null,
+      "sitemap": "未检测到任何引荐站点地图",
+      "referring_page": "未检测到引荐来源网页",
+      "inspection_id": "YP_WwmL5jSlIn3Ld467Q3A"
+    },
+    "sprite-sheet": {
+      "indexed": true,
+      "last_crawl_ui": "2026年12月23日 17:52:39",
+      "crawl_agent": "Googlebot 智能手机版",
+      "crawl_result": "成功",
+      "crawl_allowed": true,
+      "index_allowed": true,
+      "user_canonical": "https://briefvu.com/tools/sprite-sheet",
+      "google_canonical": "https://briefvu.com/tools/sprite-sheet",
+      "sitemap": "临时处理错误",
+      "referring_page": "https://briefvu.com/tools/remove-metadata",
+      "inspection_id": "E0ilWbi3_ObYB5J0W-YwpA"
+    },
+    "resize-image": {
+      "indexed": true,
+      "last_crawl_ui": "2026年12月29日 01:53:47",
+      "crawl_agent": "Googlebot 智能手机版",
+      "crawl_result": "成功",
+      "crawl_allowed": true,
+      "index_allowed": true,
+      "user_canonical": "https://briefvu.com/tools/resize-image",
+      "google_canonical": "https://briefvu.com/tools/resize-image",
+      "sitemap": "临时处理错误",
+      "referring_page": "https://briefvu.com/tools/image-converter",
+      "inspection_id": "-p-ivCgDLsDXOQ0SdxBi2g"
+    },
+    "compress-image": {
+      "indexed": true,
+      "last_crawl_ui": "2026年12月23日 12:31:36",
+      "crawl_agent": "Googlebot 智能手机版",
+      "crawl_result": "成功",
+      "crawl_allowed": true,
+      "index_allowed": true,
+      "user_canonical": "https://briefvu.com/tools/compress-image",
+      "google_canonical": "https://briefvu.com/tools/compress-image",
+      "sitemap": "https://briefvu.com/sitemap.xml",
+      "referring_page": "https://briefvu.com/tools/image-converter",
+      "inspection_id": "6UjFqUQKblCyS8mRzlnwxA"
+    }
+  },
+  "performance_window": {
+    "from_ui": "2026-11-30",
+    "through_ui": "2026-12-27",
+    "inclusive_days": 28,
+    "timezone": "GSC UI calendar dates, not converted to UTC",
+    "search_type": "Web / 网页（文本）",
+    "country": "all",
+    "device": "all",
+    "updated_ago_ui": "3小时前",
+    "keep_one_color_note": "Entire window precedes 2026-12-28 release"
+  },
+  "performance": {
+    "keep-one-color": {
+      "url": "https://briefvu.com/tools/keep-one-color",
+      "exact_page_filter": true,
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "average_position": null,
+      "visible_query_row_count": 0,
+      "captured_queries": [],
+      "scope_note": "All visible rows",
+      "no_queries_message": true
+    },
+    "sprite-sheet": {
+      "url": "https://briefvu.com/tools/sprite-sheet",
+      "exact_page_filter": true,
+      "clicks": 0,
+      "impressions": 89,
+      "ctr": 0,
+      "average_position": 74.7,
+      "visible_query_row_count": 24,
+      "captured_queries": [
+        {
+          "query": "make sprite sheet online",
+          "clicks": 0,
+          "impressions": 15
+        },
+        {
+          "query": "sprite sheet online",
+          "clicks": 0,
+          "impressions": 9
+        },
+        {
+          "query": "create sprite sheet online",
+          "clicks": 0,
+          "impressions": 5
+        },
+        {
+          "query": "images to sprite sheet",
+          "clicks": 0,
+          "impressions": 4
+        },
+        {
+          "query": "online sprite sheet maker",
+          "clicks": 0,
+          "impressions": 4
+        },
+        {
+          "query": "sprite sheet maker",
+          "clicks": 0,
+          "impressions": 4
+        },
+        {
+          "query": "sprite maker online",
+          "clicks": 0,
+          "impressions": 3
+        },
+        {
+          "query": "sprite sheet maker online",
+          "clicks": 0,
+          "impressions": 3
+        },
+        {
+          "query": "online sprite sheet generator",
+          "clicks": 0,
+          "impressions": 3
+        },
+        {
+          "query": "sprite sheet",
+          "clicks": 0,
+          "impressions": 2
+        }
+      ],
+      "scope_note": "First 10 visible rows only",
+      "no_queries_message": false
+    },
+    "resize-image": {
+      "url": "https://briefvu.com/tools/resize-image",
+      "exact_page_filter": true,
+      "clicks": 0,
+      "impressions": 13,
+      "ctr": 0,
+      "average_position": 34.9,
+      "visible_query_row_count": 7,
+      "captured_queries": [
+        {
+          "query": "resize a picture",
+          "clicks": 0,
+          "impressions": 2
+        },
+        {
+          "query": "online converter resizer",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "online photo dimension change",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "dimension change of image",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "photo dimension change online",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "photo dimension changer",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "change the size",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "scope_note": "All visible rows",
+      "no_queries_message": false
+    },
+    "compress-image": {
+      "url": "https://briefvu.com/tools/compress-image",
+      "exact_page_filter": true,
+      "clicks": 0,
+      "impressions": 0,
+      "ctr": 0,
+      "average_position": null,
+      "visible_query_row_count": 0,
+      "captured_queries": [],
+      "scope_note": "All visible rows",
+      "no_queries_message": true,
+      "chart_note": "GSC chart stayed at 正在加载…; metric cards stably showed 0 clicks/0 impressions and query table 无数据. No chart-derived metrics inferred."
+    }
+  },
+  "limitations": [
+    "Query totals do not equal page impressions; omitted/anonymized queries not reconstructed.",
+    "No live URL test, index request or validation action performed.",
+    "No assumption that sitemap temporary processing error means unindexed."
+  ]
+}

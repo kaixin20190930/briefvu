@@ -1,0 +1,56 @@
+{
+  "fetchedAt": "2026-12-29T06:21:24.329Z",
+  "window": {
+    "from": "2026-12-01T06:20:00.000Z",
+    "until": "2026-12-29T06:20:00.000Z",
+    "hours": 672,
+    "timezone": "UTC",
+    "endExclusive": true
+  },
+  "dataset": "briefvu_tool_events",
+  "credentialSource": "BRIEFVU_ANALYTICS_API_TOKEN",
+  "unit": "sample-weighted action count; not unique users",
+  "qaNote": "Includes QA activity. Events have no session/source identifier, so historical QA cannot be reliably subtracted.",
+  "rows": [
+    {
+      "tool": "add-text-to-photo",
+      "event": "file_loaded",
+      "events": 1
+    },
+    {
+      "tool": "add-text-to-photo",
+      "event": "tool_started",
+      "events": 1
+    },
+    {
+      "tool": "keep-one-color",
+      "event": "export_completed",
+      "events": 2
+    },
+    {
+      "tool": "keep-one-color",
+      "event": "file_loaded",
+      "events": 2
+    },
+    {
+      "tool": "keep-one-color",
+      "event": "tool_started",
+      "events": 1
+    },
+    {
+      "tool": "sprite-sheet",
+      "event": "export_completed",
+      "events": 2
+    },
+    {
+      "tool": "sprite-sheet",
+      "event": "file_loaded",
+      "events": 3
+    },
+    {
+      "tool": "sprite-sheet",
+      "event": "tool_started",
+      "events": 2
+    }
+  ]
+}
